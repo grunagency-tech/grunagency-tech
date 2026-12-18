@@ -121,16 +121,18 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
 
     # Panel derecho: neofetch animado en cascada
     info_rows = [
-        ("header", "grun", "agency-tech", 0.12),
+        ("header", "grun", "github", 0.12),
         ("kv", "Now", "Applied AI & Software Engineering", 0.22),
         ("kv", "Role", "B2B Consultancy · Production Systems", 0.30),
         ("kv", "Loc", "México", 0.38),
         ("link", "Site", "www.grunagency.com", 0.46),
         ("sep", "Stack", "", 0.56),
-        ("kv", "Agents", "n8n, Retell AI, LLMs, RAG", 0.64),
-        ("kv", "Web", "Next.js, Astro, TypeScript, Python", 0.72),
-        ("kv", "Infra", "Oracle Cloud, Supabase, Cloudflare", 0.80),
-        ("quote", "", '"Vendemos el trabajo hecho, no la herramienta."', 0.90),
+        ("kv", "Agents", "n8n · Retell AI · RAG · MCP", 0.64),
+        ("kv", "SDKs", "Anthropic · Google GenAI · LangChain", 0.72),
+        ("kv", "Data/ML", "Python · pandas · sklearn · PyTorch", 0.80),
+        ("kv", "Web", "Next.js · Astro · TypeScript", 0.88),
+        ("kv", "Infra", "Oracle Cloud · Supabase · Cloudflare", 0.96),
+        ("kv", "Certs", "Anthropic · Claude Architect Foundations", 1.04),
     ]
 
     info_parts = []
@@ -150,7 +152,7 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
                 f'<line x1="175" y1="{y_cursor - 4:.1f}" x2="442" y2="{y_cursor - 4:.1f}" stroke="{div_col}" stroke-width="1"/>'
                 f"{anim}</g>"
             )
-            y_cursor += 30
+            y_cursor += 28
         elif kind == "sep":
             info_parts.append(
                 f'<g opacity="0" transform="translate(0,6)">'
@@ -158,7 +160,7 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
                 f'<line x1="88" y1="{y_cursor - 4:.1f}" x2="442" y2="{y_cursor - 4:.1f}" stroke="{div_col}" stroke-width="1"/>'
                 f"{anim}</g>"
             )
-            y_cursor += 26
+            y_cursor += 24
         elif kind == "kv":
             info_parts.append(
                 f'<g opacity="0" transform="translate(0,6)">'
@@ -166,7 +168,7 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
                 f'<text x="100" y="{y_cursor:.1f}" fill="{val_col}" font-size="12.5">{html.escape(v)}</text>'
                 f"{anim}</g>"
             )
-            y_cursor += 24
+            y_cursor += 22
         elif kind == "link":
             info_parts.append(
                 f'<g opacity="0" transform="translate(0,6)">'
@@ -174,7 +176,7 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
                 f'<text x="100" y="{y_cursor:.1f}" fill="{link_col}" font-size="12.5" font-weight="600">{html.escape(v)}</text>'
                 f"{anim}</g>"
             )
-            y_cursor += 30
+            y_cursor += 28
         elif kind == "quote":
             y_cursor += 6
             info_parts.append(
@@ -184,16 +186,6 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
             )
             y_cursor += 22
 
-    # Paleta de colores neofetch
-    swatches = ["#064e3b", "#059669", "#10b981", "#34d399", "#6ee7b7", "#38bdf8", "#a7f3d0", "#e6edf3"]
-    sw_rects = "".join(
-        f'<rect x="{22 + idx * 28}" y="308" width="22" height="12" rx="2.5" fill="{c}"/>'
-        for idx, c in enumerate(swatches)
-    )
-    info_parts.append(
-        f'<g opacity="0">{sw_rects}'
-        f'<animate attributeName="opacity" from="0" to="1" begin="1.05s" dur="0.4s" fill="freeze"/></g>'
-    )
     info_block = "\n    ".join(info_parts)
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360" fill="none">
@@ -213,13 +205,13 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
     <circle cx="19" cy="16.5" r="5" fill="#ff5f56"/>
     <circle cx="35" cy="16.5" r="5" fill="#ffbd2e"/>
     <circle cx="51" cy="16.5" r="5" fill="#27c93f"/>
-    <text x="192" y="20.5" fill="{title_col}" font-size="11.5" font-weight="600" text-anchor="middle">grun@agency: ~$ ./logo.sh</text>
+    <text x="192" y="20.5" fill="{title_col}" font-size="11.5" font-weight="600" text-anchor="middle">grun@github: ~$ ./logo.sh</text>
 
     {ascii_block}
 
     <g opacity="0">
       <line x1="16" y1="308" x2="344" y2="308" stroke="{div_col}" stroke-width="0.8"/>
-      <text x="18" y="326" font-size="11.5" fill="{title_col}">grun@agency:~$ <tspan fill="{muted_col}">whoami</tspan> <tspan fill="{accent_col}" font-weight="700">GRÜN</tspan></text>
+      <text x="18" y="326" font-size="11.5" fill="{title_col}">grun@github:~$ <tspan fill="{muted_col}">whoami</tspan> <tspan fill="{accent_col}" font-weight="700">GRÜN</tspan></text>
       <animate attributeName="opacity" from="0" to="1" begin="{prompt_begin:.2f}s" dur="0.35s" fill="freeze"/>
     </g>
   </svg>
@@ -238,146 +230,10 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
     <circle cx="19" cy="16.5" r="5" fill="#ff5f56"/>
     <circle cx="35" cy="16.5" r="5" fill="#ffbd2e"/>
     <circle cx="51" cy="16.5" r="5" fill="#27c93f"/>
-    <text x="234" y="20.5" fill="{title_col}" font-size="11.5" font-weight="600" text-anchor="middle">grun@agency: ~$ neofetch</text>
+    <text x="234" y="20.5" fill="{title_col}" font-size="11.5" font-weight="600" text-anchor="middle">grun@github: ~$ neofetch</text>
 
     {info_block}
   </svg>
-</svg>
-'''
-
-
-# Fuente bitmap 5x7 limpia (con diéresis para Ü) -> renderizada con <rect> vectoriales puros
-FONT_5X7 = {
-    "G": [
-        " 1111",
-        "11   ",
-        "11   ",
-        "11 11",
-        "11  1",
-        "11  1",
-        " 1111",
-    ],
-    "R": [
-        "1111 ",
-        "11  1",
-        "11  1",
-        "1111 ",
-        "11 1 ",
-        "11  1",
-        "11  1",
-    ],
-    "Ü": [
-        " 1 1 ",
-        "     ",
-        "11 11",
-        "11 11",
-        "11 11",
-        "11 11",
-        " 111 ",
-    ],
-    "N": [
-        "11  1",
-        "111 1",
-        "11111",
-        "11 11",
-        "11  1",
-        "11  1",
-        "11  1",
-    ],
-    "A": [
-        " 111 ",
-        "11 11",
-        "11 11",
-        "11111",
-        "11 11",
-        "11 11",
-        "11 11",
-    ],
-    "E": [
-        "11111",
-        "11   ",
-        "11   ",
-        "1111 ",
-        "11   ",
-        "11   ",
-        "11111",
-    ],
-    "C": [
-        " 1111",
-        "11   ",
-        "11   ",
-        "11   ",
-        "11   ",
-        "11   ",
-        " 1111",
-    ],
-    "Y": [
-        "11 11",
-        "11 11",
-        " 111 ",
-        "  1  ",
-        "  1  ",
-        "  1  ",
-        "  1  ",
-    ],
-    " ": [
-        "   ",
-        "   ",
-        "   ",
-        "   ",
-        "   ",
-        "   ",
-        "   ",
-    ],
-}
-
-
-def build_footer_svg(text: str, mode: str) -> str:
-    """Construye el banner gigante con <rect> vectoriales puros: cero fuentes, cero encimado."""
-    dark = mode == "dark"
-    c1, c2, c3 = ("#059669", "#34D399", "#10B981") if dark else ("#007220", "#10B981", "#007220")
-
-    cell = 11.0
-    gap = 1.6
-    letter_gap = 16.0
-
-    # Calcular ancho total
-    total_w = 0.0
-    for ch in text:
-        cols = len(FONT_5X7[ch][0])
-        total_w += cols * cell + letter_gap
-    total_w -= letter_gap
-
-    svg_w = 840.0
-    svg_h = 96.0
-    ox = (svg_w - total_w) / 2.0
-    oy = (svg_h - 7 * cell) / 2.0
-
-    rects = []
-    cx = ox
-    for ch in text:
-        grid = FONT_5X7[ch]
-        for r, row in enumerate(grid):
-            for c, bit in enumerate(row):
-                if bit == "1":
-                    rx = cx + c * cell
-                    ry = oy + r * cell
-                    rects.append(
-                        f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{cell - gap:.1f}" height="{cell - gap:.1f}" rx="1.8" fill="url(#fg-{mode})"/>'
-                    )
-        cx += len(grid[0]) * cell + letter_gap
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="96" viewBox="0 0 840 96" fill="none">
-  <defs>
-    <linearGradient id="fg-{mode}" x1="0" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{c1}"/>
-      <stop offset="50%" stop-color="{c2}"/>
-      <stop offset="100%" stop-color="{c3}"/>
-    </linearGradient>
-  </defs>
-  <g>
-    {"".join(rects)}
-  </g>
 </svg>
 '''
 
@@ -414,8 +270,6 @@ def main() -> None:
     outputs = {
         ASSETS / "dark.svg": build_hero_svg(ascii_lines, "dark"),
         ASSETS / "light.svg": build_hero_svg(ascii_lines, "light"),
-        ASSETS / "footer-dark.svg": build_footer_svg("GRÜN AGENCY", "dark"),
-        ASSETS / "footer-light.svg": build_footer_svg("GRÜN AGENCY", "light"),
     }
     for name, content in build_pills().items():
         outputs[PILLS / name] = content
