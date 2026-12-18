@@ -4,7 +4,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/light.svg" />
-  <img alt="GRÜN — Applied AI & Software Engineering" src="./assets/dark.svg" width="100%" />
+  <img alt="Grün — Applied AI & Software Engineering" src="./assets/dark.svg" width="100%" />
 </picture>
 
 <br/><br/>
@@ -32,20 +32,26 @@
 <br/>
 
 <p align="justify">
-<b>GRÜN</b> es una consultora de ingeniería de software e inteligencia artificial aplicada con sede en México. Diseñamos, construimos y operamos los sistemas que ejecutan el trabajo operativo de empresas B2B: agentes de IA y de voz, automatización de procesos, software a la medida, analítica de datos y ciencia de datos. Vendemos el trabajo hecho, no la herramienta.
+<b>Grün</b> es una consultora de ingeniería de software e inteligencia artificial aplicada con sede en México. Diseñamos, construimos y operamos los sistemas que ejecutan el trabajo operativo de empresas B2B, desde el diagnóstico hasta la operación en producción. Vendemos el trabajo hecho, no la herramienta.
 </p>
 
-<p align="justify">
-Hemos entregado proyectos en construcción, bienes raíces, logística y transporte, salud y odontología, retail y e-commerce, y alimentos. Cada proyecto corre en producción, con control humano en las decisiones críticas, infraestructura propia y métricas de negocio medibles.
-</p>
-
+<h4>Qué hacemos</h4>
 <ul>
-  <li><b>Agentes de IA y voz</b> en producción, integrados a CRM, WhatsApp y telefonía.</li>
-  <li><b>Automatización y orquestación</b> con n8n self-hosted, APIs y webhooks.</li>
+  <li><b>Agentes de IA y voz:</b> sistemas multi-agente con RAG, uso de herramientas y evaluaciones, conectados a CRM, WhatsApp y telefonía.</li>
+  <li><b>Servidores MCP a la medida:</b> exponemos tus sistemas, APIs y bases de datos a Claude, Gemini y otros modelos de forma segura.</li>
+  <li><b>IA en la nube de tu elección:</b> despliegue sobre Amazon Bedrock, Google Vertex AI o infraestructura propia.</li>
+  <li><b>Automatización y orquestación:</b> workflows críticos con n8n self-hosted, APIs y webhooks.</li>
+  <li><b>Datos y analítica:</b> ETL, tableros de BI, ciencia de datos y modelos de machine learning con Python.</li>
   <li><b>Software a la medida:</b> portales B2B, SaaS y credenciales digitales (Apple/Google Wallet).</li>
-  <li><b>Datos y machine learning:</b> analítica, extracción de datos, RAG y modelos predictivos.</li>
-  <li><b>Infraestructura cloud privada</b> con seguridad y gobernanza de datos.</li>
 </ul>
+
+<h4>Cómo trabajamos</h4>
+<p align="justify">
+Descubrimiento → prototipo → producción. Cada proyecto se entrega funcionando, con control humano en las decisiones críticas, infraestructura privada, acuerdos de confidencialidad y métricas de negocio medibles.
+</p>
+
+<h4>Industrias</h4>
+<p>Construcción · Bienes raíces · Logística y transporte · Salud y odontología · Retail y e-commerce · Alimentos</p>
 
 </details>
 
@@ -54,20 +60,26 @@ Hemos entregado proyectos en construcción, bienes raíces, logística y transpo
 <br/>
 
 <p align="justify">
-<b>GRÜN</b> is a software engineering and applied AI consultancy based in Mexico. We design, build and run the systems that carry out the operational work of B2B companies: AI and voice agents, process automation, custom software, data analytics and data science. We sell finished work, not tools.
+<b>Grün</b> is a software engineering and applied AI consultancy based in Mexico. We design, build and run the systems that carry out the operational work of B2B companies, from discovery to production operations. We sell finished work, not tools.
 </p>
 
-<p align="justify">
-We have delivered projects across construction, real estate, logistics and transportation, healthcare and dental, retail and e-commerce, and food. Every project runs in production, with human oversight on critical decisions, our own infrastructure and measurable business metrics.
-</p>
-
+<h4>What we do</h4>
 <ul>
-  <li><b>AI and voice agents</b> in production, integrated with CRMs, WhatsApp and telephony.</li>
-  <li><b>Automation and orchestration</b> with self-hosted n8n, APIs and webhooks.</li>
+  <li><b>AI and voice agents:</b> multi-agent systems with RAG, tool use and evaluations, connected to CRMs, WhatsApp and telephony.</li>
+  <li><b>Custom MCP servers:</b> we expose your systems, APIs and databases to Claude, Gemini and other models, securely.</li>
+  <li><b>AI on the cloud of your choice:</b> deployment on Amazon Bedrock, Google Vertex AI or your own infrastructure.</li>
+  <li><b>Automation and orchestration:</b> mission-critical workflows with self-hosted n8n, APIs and webhooks.</li>
+  <li><b>Data and analytics:</b> ETL, BI dashboards, data science and machine learning models with Python.</li>
   <li><b>Custom software:</b> B2B portals, SaaS and digital passes (Apple/Google Wallet).</li>
-  <li><b>Data and machine learning:</b> analytics, data extraction, RAG and predictive models.</li>
-  <li><b>Private cloud infrastructure</b> with security and data governance.</li>
 </ul>
+
+<h4>How we work</h4>
+<p align="justify">
+Discovery → prototype → production. Every project ships working, with human oversight on critical decisions, private infrastructure, NDAs and measurable business metrics.
+</p>
+
+<h4>Industries</h4>
+<p>Construction · Real estate · Logistics and transportation · Healthcare and dental · Retail and e-commerce · Food</p>
 
 </details>
 

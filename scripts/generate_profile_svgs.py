@@ -2,7 +2,6 @@
 """
 Genera los SVGs animados (SMIL) y vectoriales para el perfil de GitHub de grunagency-tech:
   - assets/dark.svg & assets/light.svg (Doble terminal: ./logo.sh con animación ASCII + neofetch en cascada)
-  - assets/footer-dark.svg & assets/footer-light.svg (Banner gigante GRÜN AGENCY con <rect> vectoriales puros)
   - assets/pills/{website,email,linkedin}.svg
 """
 
@@ -91,7 +90,7 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
     rows = len(ascii_lines)
     x0 = 18.0
     width = 324.0
-    y_start = 46.0
+    y_start = 82.0
     row_h = 6.2
     dur = 0.062  # ~2.6s escaneo total
 
@@ -122,16 +121,20 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
     # Panel derecho: neofetch animado en cascada
     info_rows = [
         ("header", "grun", "github", 0.12),
-        ("kv", "Now", "Applied AI & Software Engineering", 0.22),
-        ("kv", "Role", "B2B Consultancy · Production Systems", 0.30),
-        ("kv", "Loc", "México", 0.38),
-        ("link", "Site", "www.grunagency.com", 0.46),
-        ("sep", "Stack", "", 0.56),
-        ("kv", "Agents", "n8n · Retell AI · RAG · MCP", 0.64),
-        ("kv", "SDKs", "Anthropic · Google GenAI · LangChain", 0.72),
-        ("kv", "Data/ML", "Python · pandas · sklearn · PyTorch", 0.80),
-        ("kv", "Web", "Next.js · Astro · TypeScript", 0.88),
-        ("kv", "Infra", "Oracle Cloud · Supabase · Cloudflare", 0.96),
+        ("kv", "Now", "Applied AI & Software Engineering", 0.20),
+        ("kv", "Role", "B2B Consultancy · Production Systems", 0.28),
+        ("kv", "Loc", "México", 0.36),
+        ("link", "Site", "www.grunagency.com", 0.44),
+        ("kv", "Offer", "AI Agents · Automation · Data · Cloud", 0.52),
+        ("kv", "Build", "Custom MCP servers · APIs · SaaS", 0.60),
+        ("kv", "Approach", "Discovery → Prototype → Production", 0.68),
+        ("kv", "Security", "Private infra · Human-in-the-loop · NDA", 0.76),
+        ("sep", "Stack", "", 0.84),
+        ("kv", "Agents", "Multi-agent · RAG · MCP servers · Evals", 0.92),
+        ("kv", "SDKs", "Anthropic · Gemini · OpenAI · LangChain", 1.00),
+        ("kv", "Data", "Python · BI · ETL · Analytics", 1.08),
+        ("kv", "Web", "Next.js · Astro · TypeScript", 1.16),
+        ("kv", "Infra", "Oracle Cloud · Supabase · Cloudflare", 1.24),
     ]
 
     info_parts = []
@@ -187,18 +190,18 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
 
     info_block = "\n    ".join(info_parts)
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360" fill="none">
-  <rect width="840" height="360" rx="14" fill="{canvas_bg}"/>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430" fill="none">
+  <rect width="840" height="430" rx="14" fill="{canvas_bg}"/>
 
   <!-- LEFT TERMINAL: ./logo.sh -->
-  <svg x="10" y="10" width="360" height="340" viewBox="0 0 360 340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <svg x="10" y="10" width="360" height="410" viewBox="0 0 360 410" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
     <defs>
       <linearGradient id="lbg-{mode}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="{bg_top}"/>
         <stop offset="100%" stop-color="{bg_bot}"/>
       </linearGradient>
     </defs>
-    <rect x="0.75" y="0.75" width="358.5" height="338.5" rx="12" fill="url(#lbg-{mode})" stroke="{border}" stroke-opacity="{border_op}" stroke-width="1.5"/>
+    <rect x="0.75" y="0.75" width="358.5" height="408.5" rx="12" fill="url(#lbg-{mode})" stroke="{border}" stroke-opacity="{border_op}" stroke-width="1.5"/>
     <path d="M1 12.5C1 6.14873 6.14873 1 12.5 1H347.5C353.851 1 359 6.14873 359 12.5V32H1V12.5Z" fill="{bar_bg}"/>
     <line x1="1" y1="32" x2="359" y2="32" stroke="{border}" stroke-opacity="0.45"/>
     <circle cx="19" cy="16.5" r="5" fill="#ff5f56"/>
@@ -209,21 +212,21 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
     {ascii_block}
 
     <g opacity="0">
-      <line x1="16" y1="308" x2="344" y2="308" stroke="{div_col}" stroke-width="0.8"/>
-      <text x="18" y="326" font-size="11.5" fill="{title_col}">grun@github:~$ <tspan fill="{muted_col}">whoami</tspan> <tspan fill="{accent_col}" font-weight="700">GRÜN</tspan></text>
+      <line x1="16" y1="378" x2="344" y2="378" stroke="{div_col}" stroke-width="0.8"/>
+      <text x="18" y="396" font-size="11.5" fill="{title_col}">grun@github:~$ <tspan fill="{muted_col}">whoami</tspan> <tspan fill="{accent_col}" font-weight="700">Grün</tspan></text>
       <animate attributeName="opacity" from="0" to="1" begin="{prompt_begin:.2f}s" dur="0.35s" fill="freeze"/>
     </g>
   </svg>
 
   <!-- RIGHT TERMINAL: neofetch -->
-  <svg x="382" y="10" width="448" height="340" viewBox="0 0 448 340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <svg x="382" y="10" width="448" height="410" viewBox="0 0 448 410" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
     <defs>
       <linearGradient id="rbg-{mode}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="{bg_top}"/>
         <stop offset="100%" stop-color="{bg_bot}"/>
       </linearGradient>
     </defs>
-    <rect x="0.75" y="0.75" width="446.5" height="338.5" rx="12" fill="url(#rbg-{mode})" stroke="{border}" stroke-opacity="{border_op}" stroke-width="1.5"/>
+    <rect x="0.75" y="0.75" width="446.5" height="408.5" rx="12" fill="url(#rbg-{mode})" stroke="{border}" stroke-opacity="{border_op}" stroke-width="1.5"/>
     <path d="M1 12.5C1 6.14873 6.14873 1 12.5 1H435.5C441.851 1 447 6.14873 447 12.5V32H1V12.5Z" fill="{bar_bg}"/>
     <line x1="1" y1="32" x2="447" y2="32" stroke="{border}" stroke-opacity="0.45"/>
     <circle cx="19" cy="16.5" r="5" fill="#ff5f56"/>
