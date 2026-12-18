@@ -132,7 +132,6 @@ def build_hero_svg(ascii_lines: list[str], mode: str) -> str:
         ("kv", "Data/ML", "Python · pandas · sklearn · PyTorch", 0.80),
         ("kv", "Web", "Next.js · Astro · TypeScript", 0.88),
         ("kv", "Infra", "Oracle Cloud · Supabase · Cloudflare", 0.96),
-        ("kv", "Certs", "Anthropic · Claude Architect Foundations", 1.04),
     ]
 
     info_parts = []
